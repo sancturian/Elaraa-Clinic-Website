@@ -1,30 +1,13 @@
-import React, { useState, useEffect } from "react";
-import { Phone } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import React from "react";
+import { Instagram, MessageCircle, Phone } from "lucide-react";
+import ClinicCarousel from "./ClinicCarousel";
 import Reveal from "./ui/Reveal";
 
-const clinicPhotos = import.meta.glob("../../assets/IMG [123].jpeg", {
-  eager: true,
-  import: "default",
-  query: "?url",
-});
-const sliderImages = [2, 1, 3]
-  .map((number) => clinicPhotos[`../../assets/IMG ${number}.jpeg`])
-  .filter(Boolean);
+const clinicPhone = "919892095299";
+const contactButtonStyles =
+  "inline-flex min-h-11 items-center gap-2.5 rounded border-[1.5px] border-line px-[18px] py-3 text-[0.94rem] font-semibold text-maroon transition-colors hover:border-rose hover:bg-rose-pale focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon";
 
 export default function Hero() {
-  const [currentImg, setCurrentImg] = useState(0);
-
-  useEffect(() => {
-    if (sliderImages.length < 2) return;
-
-    const timer = setInterval(() => {
-      setCurrentImg((prev) => (prev + 1) % sliderImages.length);
-    }, 4000);
-
-    return () => clearInterval(timer);
-  }, []);
-
   const specialisations = [
     "High-Risk Pregnancy Care",
     "Fertility Treatment & Infertility Management",
@@ -55,36 +38,7 @@ export default function Hero() {
         ========================== */}
         <Reveal delay={150} className="md:col-start-2 md:row-start-1">
           <div className="relative w-full md:pt-16">
-            <div
-              className="
-                relative grid place-items-center overflow-hidden bg-paper-alt
-                h-[350px] md:h-[500px]
-                shadow-[0_40px_60px_-30px_rgba(92,26,43,0.4)]
-              "
-            >
-              {sliderImages.length > 0 ? (
-                <AnimatePresence initial={false}>
-                  <motion.img
-                    key={currentImg}
-                    src={sliderImages[currentImg]}
-                    alt="ELARAA Women's Clinic interior"
-                    className="absolute inset-0 block h-full w-full object-cover"
-                    initial={{ opacity: 0, scale: 1.05 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.8, ease: "easeInOut" }}
-                  />
-                </AnimatePresence>
-              ) : (
-                <img
-                  src={`${import.meta.env.BASE_URL}logo.png`}
-                  alt=""
-                  width={1254}
-                  height={1254}
-                  className="h-auto w-3/4 max-w-[280px] rounded-full"
-                />
-              )}
-            </div>
+            <ClinicCarousel />
 
             {/* Experience Badge */}
             <div
@@ -197,34 +151,37 @@ export default function Hero() {
               ))}
             </div>
 
-            {/* Call Button */}
             <div className="flex flex-wrap gap-3.5 mb-[18px]">
               <a
-                href="tel:+919892095299"
-                className="
-                  px-[22px] py-3.5
-                  rounded
-                  border-[1.5px]
-                  border-line
-                  text-maroon
-                  font-semibold
-                  text-[0.94rem]
-                  bg-transparent
-                  inline-flex items-center gap-2.5
-                  transition-all
-                  hover:border-rose
-                  hover:bg-rose-pale
-                  cursor-pointer
-                "
+                href={`tel:+${clinicPhone}`}
+                className={contactButtonStyles}
               >
-                <Phone size={16} />
+                <Phone size={16} aria-hidden="true" />
                 Call Us Now: +91-9892095299
+              </a>
+              <a
+                href={`https://wa.me/${clinicPhone}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={contactButtonStyles}
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                WhatsApp
+              </a>
+              <a
+                href="https://www.instagram.com/elaraa_womens_clinic/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={contactButtonStyles}
+              >
+                <Instagram size={16} aria-hidden="true" />
+                Instagram
               </a>
             </div>
 
             {/* Timings */}
             <p className="text-[0.82rem] text-ink-soft">
-              Monday – Saturday: 10:30 AM – 1:00 PM & 6:00 PM – 9:00 PM
+              Monday – Saturday: 6:00 PM – 9:00 PM
               &nbsp;|&nbsp; Sunday: By Appointment Only
             </p>
           </div>

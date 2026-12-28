@@ -1,11 +1,6 @@
 import React from 'react';
+import portrait from '../../assets/dr-rasika-wagh-jadhav.jpeg';
 import Reveal from './ui/Reveal';
-
-const [portrait] = Object.values(import.meta.glob("../../assets/doctor.jpeg", {
-  eager: true,
-  import: "default",
-  query: "?url",
-}));
 
 const qualifications = [
   { abbr: "MBBS", desc: "Bachelor of Medicine and Bachelor of Surgery — Foundation Medical Degree" },
@@ -27,19 +22,20 @@ const experience = [
 export default function About() {
   return (
     <section id="about" className="py-[66px] bg-paper-alt">
-      <div className={`mx-auto px-7 ${portrait ? 'max-w-[1140px] grid grid-cols-1 md:grid-cols-[0.75fr_1.25fr] gap-[56px] items-start' : 'max-w-3xl'}`}>
-        {portrait && (
-          <Reveal>
-            <div className="relative">
-              <div className="overflow-hidden shadow-[0_40px_60px_-30px_rgba(92,26,43,0.4)] relative h-[340px] md:h-[450px]">
-                <img src={portrait} alt="Dr. Rasika Wagh Jadhav" className="w-full h-full object-cover block" />
-              </div>
-              <div className="absolute top-[22px] right-4 md:-right-4 bg-maroon text-paper px-4 py-2.5 rounded-md text-[0.78rem] font-semibold shadow-[0_16px_30px_-18px_rgba(92,26,43,0.6)]">
-                MBBS, DNB (OB-GYN), DGO, FMAS, DMAS
-              </div>
-            </div>
-          </Reveal>
-        )}
+      <div className="mx-auto grid max-w-[1140px] grid-cols-1 items-start gap-8 px-7 md:grid-cols-[0.75fr_1.25fr] md:gap-14">
+        <Reveal className="mx-auto w-full max-w-sm md:max-w-none">
+          <div className="aspect-square overflow-hidden bg-white shadow-[0_40px_60px_-30px_rgba(92,26,43,0.4)]">
+            <img
+              src={portrait}
+              alt="Dr. Rasika Wagh Jadhav"
+              width={1202}
+              height={1600}
+              loading="lazy"
+              decoding="async"
+              className="block h-full w-full object-cover object-bottom"
+            />
+          </div>
+        </Reveal>
         <Reveal delay={120}>
           <div>
             <div className="inline-flex items-center gap-2 text-[0.74rem] font-semibold tracking-[0.14em] uppercase text-gold mb-4 before:content-[''] before:w-5 before:h-[1.5px] before:bg-rose">
