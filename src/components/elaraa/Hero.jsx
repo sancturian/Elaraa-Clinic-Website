@@ -3,16 +3,21 @@ import { Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Reveal from "./ui/Reveal";
 
-import img1 from "../../assets/IMG 1.jpeg";
-import img2 from "../../assets/IMG 2.jpeg";
-import img3 from "../../assets/IMG 3.jpeg";
-
-const sliderImages = [img2, img1, img3];
+const clinicPhotos = import.meta.glob("../../assets/IMG [123].jpeg", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+const sliderImages = [2, 1, 3]
+  .map((number) => clinicPhotos[`../../assets/IMG ${number}.jpeg`])
+  .filter(Boolean);
 
 export default function Hero() {
   const [currentImg, setCurrentImg] = useState(0);
 
   useEffect(() => {
+    if (sliderImages.length < 2) return;
+
     const timer = setInterval(() => {
       setCurrentImg((prev) => (prev + 1) % sliderImages.length);
     }, 4000);
@@ -52,38 +57,33 @@ export default function Hero() {
           <div className="relative w-full md:pt-16">
             <div
               className="
-                relative overflow-hidden
+                relative grid place-items-center overflow-hidden bg-paper-alt
                 h-[350px] md:h-[500px]
                 shadow-[0_40px_60px_-30px_rgba(92,26,43,0.4)]
               "
             >
-              <AnimatePresence initial={false}>
-                <motion.img
-                  key={currentImg}
-                  src={sliderImages[currentImg]}
-                  alt="ELARAA Women's Clinic interior"
-                  className="
-                    absolute top-0 left-0
-                    block w-full h-full
-                    object-cover
-                  "
-                  initial={{
-                    opacity: 0,
-                    scale: 1.05,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                  }}
-                  exit={{
-                    opacity: 0,
-                  }}
-                  transition={{
-                    duration: 0.8,
-                    ease: "easeInOut",
-                  }}
+              {sliderImages.length > 0 ? (
+                <AnimatePresence initial={false}>
+                  <motion.img
+                    key={currentImg}
+                    src={sliderImages[currentImg]}
+                    alt="ELARAA Women's Clinic interior"
+                    className="absolute inset-0 block h-full w-full object-cover"
+                    initial={{ opacity: 0, scale: 1.05 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.8, ease: "easeInOut" }}
+                  />
+                </AnimatePresence>
+              ) : (
+                <img
+                  src={`${import.meta.env.BASE_URL}logo.png`}
+                  alt=""
+                  width={1254}
+                  height={1254}
+                  className="h-auto w-3/4 max-w-[280px] rounded-full"
                 />
-              </AnimatePresence>
+              )}
             </div>
 
             {/* Experience Badge */}
